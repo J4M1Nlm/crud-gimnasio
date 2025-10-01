@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %} Lista de Socios {% endblock %}
+{% block content %}
+<a href="{{ url_for('create_socio') }}" class="button is-success mb-4">Agregar Socio</a>
+
+<table class="table is-striped is-fullwidth">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellido Paterno</th>
+      <th>Apellido Materno</th>
+      <th>Membresía</th>
+      <th>Teléfono</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for socio in socios %}
+    <tr>
+      <td>{{ socio.id }}</td>
+      <td>{{ socio.nombre }}</td>
+      <td>{{ socio.ap_paterno }}</td>
+      <td>{{ socio.ap_materno }}</td>
+      <td>{{ socio.membresia }}</td>
+      <td>{{ socio.telefono }}</td>
+      <td>
+        <a href="{{ url_for('update_socio', id=socio.id) }}" class="button is-warning is-small">Actualizar</a>
+        <a href="{{ url_for('delete_socio', id=socio.id) }}" class="button is-danger is-small">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

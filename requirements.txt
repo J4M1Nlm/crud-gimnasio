@@ -1,0 +1,5 @@
+flask
+flask_sqlalchemy
+psycopg2-binary    # para Windows y Render
+gunicorn           # para desplegar en Render
+python-dotenv      # para manejar variables de entorno

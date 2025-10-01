@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Actualizar Socio{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-content">
+    <h3 class="title is-4">Actualizar socio</h3>
+    <form method="POST" action="{{ url_for('update_socio', id=socio.id) }}">
+      <div class="field">
+        <label class="label">Nombre</label>
+        <div class="control">
+          <input class="input" type="text" name="nombre" value="{{ socio.nombre }}" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Apellido Paterno</label>
+        <div class="control">
+          <input class="input" type="text" name="ap_paterno" value="{{ socio.ap_paterno }}" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Apellido Materno</label>
+        <div class="control">
+          <input class="input" type="text" name="ap_materno" value="{{ socio.ap_materno }}" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Membresía</label>
+        <div class="control">
+          <input class="input" type="text" name="membresia" value="{{ socio.membresia }}" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Teléfono</label>
+        <div class="control">
+          <input class="input" type="text" name="telefono" value="{{ socio.telefono }}" required>
+        </div>
+      </div>
+      <div class="field is-grouped">
+        <div class="control">
+          <button class="button is-primary" type="submit">Actualizar</button>
+        </div>
+        <div class="control">
+          <a href="{{ url_for('index') }}" class="button is-danger">Cancelar</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
